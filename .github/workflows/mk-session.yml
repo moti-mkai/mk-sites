@@ -1,0 +1,329 @@
+# One cloud session of MK Master. This file lives only on the session's own branch (mk-session/<id>), never on the main branch.
+# The app fills the places in double braces and repeats the job below: GitHub ends a job after 6 hours, so near the end a job saves everything
+# and the next one goes on from there, without the app or the device. A job that is not needed is skipped and costs nothing.
+name: MK session
+run-name: MK session 7c7d0aec07
+on:
+  push:
+    branches: ['mk-session/7c7d0aec07']
+permissions:
+  contents: write
+  actions: read
+  checks: read
+  issues: read
+  pull-requests: read
+concurrency:
+  # Two runs of one session never work together: the second waits, and goes on from what the first saved.
+  group: mk-session-7c7d0aec07
+  cancel-in-progress: false
+jobs:
+  part1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part2:
+    needs: part1
+    if: ${{ !cancelled() && (needs.part1.outputs.more == 'yes' || needs.part1.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part3:
+    needs: part2
+    if: ${{ !cancelled() && (needs.part2.outputs.more == 'yes' || needs.part2.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part4:
+    needs: part3
+    if: ${{ !cancelled() && (needs.part3.outputs.more == 'yes' || needs.part3.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part5:
+    needs: part4
+    if: ${{ !cancelled() && (needs.part4.outputs.more == 'yes' || needs.part4.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part6:
+    needs: part5
+    if: ${{ !cancelled() && (needs.part5.outputs.more == 'yes' || needs.part5.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part7:
+    needs: part6
+    if: ${{ !cancelled() && (needs.part6.outputs.more == 'yes' || needs.part6.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part8:
+    needs: part7
+    if: ${{ !cancelled() && (needs.part7.outputs.more == 'yes' || needs.part7.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part9:
+    needs: part8
+    if: ${{ !cancelled() && (needs.part8.outputs.more == 'yes' || needs.part8.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part10:
+    needs: part9
+    if: ${{ !cancelled() && (needs.part9.outputs.more == 'yes' || needs.part9.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part11:
+    needs: part10
+    if: ${{ !cancelled() && (needs.part10.outputs.more == 'yes' || needs.part10.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py
+  part12:
+    needs: part11
+    if: ${{ !cancelled() && (needs.part11.outputs.more == 'yes' || needs.part11.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      more: ${{ steps.work.outputs.more }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Work
+        id: work
+        shell: bash
+        env:
+          MK_SESSION: '7c7d0aec07'
+          MK_IDLE_MIN: '10'
+          MK_REPO: ${{ github.repository }}
+          MK_SERVER: ${{ github.server_url }}
+          MK_API: ${{ github.api_url }}
+          MK_JOB_TOKEN: ${{ github.token }}
+          MK_SESSION_KEY: ${{ secrets.MK_S_7C7D0AEC07 }}
+          MK_KEY_NAME: 'MK_KEY_NVIDIA'
+          MK_MODEL_KEY: ${{ secrets.MK_KEY_NVIDIA }}
+        # exec: a cancel signals only the shell of the step (docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation, seen 24.12.2026).
+        run: exec python3 session/main.py

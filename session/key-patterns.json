@@ -1,0 +1,32 @@
+{
+  "about": "What a key or a secret file looks like. One list for the app (tools/github/PushCheck.kt) and for the cloud session (session/guard.py): the expressions use only what Java and Python read the same way.",
+  "text": [
+    {"id": "private-key", "he": "מפתח פרטי", "re": "-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"},
+    {"id": "github", "he": "מפתח GitHub", "re": "\\bgh[pousr]_[A-Za-z0-9]{36,}"},
+    {"id": "github-fine", "he": "מפתח GitHub", "re": "\\bgithub_pat_[A-Za-z0-9_]{50,}"},
+    {"id": "nvidia", "he": "מפתח NVIDIA", "re": "\\bnvapi-[A-Za-z0-9_-]{40,}"},
+    {"id": "google", "he": "מפתח Google", "re": "\\bAIza[0-9A-Za-z_-]{35}"},
+    {"id": "sk", "he": "מפתח של שירות מודלים", "re": "\\bsk-[A-Za-z0-9_-]{32,}", "mixed": true},
+    {"id": "aws", "he": "מפתח Amazon", "re": "\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b"},
+    {"id": "slack", "he": "מפתח Slack", "re": "\\bxox[abprs]-[0-9A-Za-z-]{20,}"},
+    {"id": "stripe", "he": "מפתח Stripe", "re": "\\b[sr]k_live_[0-9A-Za-z]{20,}"},
+    {"id": "groq", "he": "מפתח Groq", "re": "\\bgsk_[A-Za-z0-9]{40,}"},
+    {"id": "xai", "he": "מפתח xAI", "re": "\\bxai-[A-Za-z0-9]{40,}"},
+    {"id": "huggingface", "he": "מפתח Hugging Face", "re": "\\bhf_[A-Za-z0-9]{30,}"},
+    {"id": "tavily", "he": "מפתח Tavily", "re": "\\btvly-[A-Za-z0-9-]{24,}"},
+    {"id": "telegram", "he": "מפתח של בוט טלגרם", "re": "\\b[0-9]{8,10}:AA[A-Za-z0-9_-]{33}"},
+    {"id": "npm", "he": "מפתח npm", "re": "_authToken=[A-Za-z0-9_-]{20,}"},
+    {"id": "jwt", "he": "מפתח כניסה (JWT)", "re": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"},
+    {"id": "link-password", "he": "סיסמה בתוך כתובת", "re": "\\b[a-z][a-z0-9+.-]{1,12}://[^\\s/:@'\"]{1,64}:[^\\s/@'\"$]{6,}@[A-Za-z0-9]"},
+    {"id": "assigned", "he": "סיסמה או מפתח", "re": "(?i)(?:api[_-]?key|secret|token|passw(?:or)?d)[\"']?\\s*[:=]\\s*[\"'][A-Za-z0-9+/_=-]{24,}[\"']", "mixed": true}
+  ],
+  "files": [
+    "(?i)(^|/)\\.env(\\.[^/]*)?$",
+    "(^|/)id_(rsa|dsa|ecdsa|ed25519)$",
+    "(?i)\\.(p12|pfx|jks|keystore|ppk)$",
+    "(?i)(^|/)(credentials|client_secret[^/]*|service[-_]?account[^/]*)\\.json$",
+    "(^|/)\\.(netrc|pypirc|git-credentials)$"
+  ],
+  "files_ok": ["(?i)\\.env\\.(example|sample|template|dist|defaults?)$"],
+  "not_real": "(?i)example|placeholder|changeme|your[_-]|x{6,}|\\*{3,}|0{12,}|1234567890|abcdefghij|\\$\\{|<[a-z]|user:pass"
+}
